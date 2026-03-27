@@ -1,0 +1,402 @@
+/* Medical Excellence Center - Enhanced App Styles */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Lenis smooth scroll */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom selection */
+::selection {
+  background: rgba(11, 140, 179, 0.3);
+  color: inherit;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #0B8CB3;
+  outline-offset: 2px;
+}
+
+/* Hide default cursor when custom cursor is active */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  
+  a, button, [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Medical grid pattern */
+.medical-grid {
+  background-image: 
+    linear-gradient(rgba(11, 140, 179, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 140, 179, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 59, 92, 0.1);
+}
+
+.glass-dark {
+  background: rgba(0, 59, 92, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Medical button */
+.btn-medical {
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, #0B8CB3, #4ECDC4);
+  color: white;
+  box-shadow: 0 4px 15px rgba(11, 140, 179, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-medical::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #4ECDC4, #0B8CB3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-medical:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(11, 140, 179, 0.4);
+}
+
+.btn-medical:hover::before {
+  opacity: 1;
+}
+
+.btn-medical span,
+.btn-medical svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* Emergency button */
+.btn-emergency {
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, #FF4757, #ff6b7a);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+  animation: emergency-pulse 2s infinite;
+}
+
+@keyframes emergency-pulse {
+  0%, 100% { 
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 4px 30px rgba(255, 71, 87, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #0B8CB3, #4ECDC4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 3D Card effects */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(11, 140, 179, 0.4);
+}
+
+.glow-teal {
+  box-shadow: 0 0 30px rgba(78, 205, 196, 0.4);
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(11, 140, 179, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(11, 140, 179, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Fade in up animation */
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+/* Scale in animation */
+@keyframes scale-in {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Emergency pulse for mobile */
+@keyframes emergency-pulse-mobile {
+  0%, 100% { box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3); }
+  50% { box-shadow: 0 4px 30px rgba(255, 71, 87, 0.6); }
+}
+
+.animate-emergency-pulse {
+  animation: emergency-pulse-mobile 2s ease-in-out infinite;
+}
+
+/* Shadow emergency */
+.shadow-emergency {
+  box-shadow: 0 4px 20px rgba(255, 71, 87, 0.4);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F4F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0B8CB3, #4ECDC4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #003B5C;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .medical-grid {
+    background-size: 20px 20px;
+  }
+  
+  .glass-card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  /* Show default cursor on mobile */
+  body, a, button, [role="button"] {
+    cursor: auto !important;
+  }
+}
+
+/* Touch target sizing */
+button, a, input, select, textarea {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Form input focus */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #0B8CB3;
+  box-shadow: 0 0 0 3px rgba(11, 140, 179, 0.1);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 59, 92, 0.15);
+}
+
+/* Section transitions */
+.section-transition {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Safe area for mobile */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Will change for performance */
+.will-change-transform {
+  will-change: transform;
+}
+
+/* Backdrop blur variations */
+.backdrop-blur-medical {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 59, 92, 0.12);
+}
+
+/* Shine effect */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.shine-effect:hover::after {
+  left: 100%;
+}
+
+/* Magnetic button container */
+.magnetic-wrap {
+  display: inline-block;
+}
+
+/* Word reveal animation */
+.word-reveal {
+  display: inline-block;
+  transform-origin: center bottom;
+}
+
+/* Stats counter */
+.stat-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dialog overlay */
+[data-state="open"] > [data-radix-dialog-overlay] {
+  animation: overlay-show 0.3s ease;
+}
+
+@keyframes overlay-show {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-state="open"] > [data-radix-dialog-content] {
+  animation: content-show 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes content-show {
+  from { 
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to { 
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

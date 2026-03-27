@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Medical Design Tokens - Swiss Precision × Human Warmth */
+    --background: 220 14% 96%;
+    --foreground: 220 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+    
+    /* Primary: Medical Cyan - Trust, Authority, Calm */
+    --primary: 192 85% 38%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary: Deep Medical Blue */
+    --secondary: 200 100% 18%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 45%;
+    
+    /* Accent: Soft Teal - Healing, Renewal */
+    --accent: 174 62% 55%;
+    --accent-foreground: 220 20% 10%;
+    
+    /* Destructive: Pulse Red - Emergency */
+    --destructive: 355 78% 64%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 192 85% 38%;
+    --radius: 1rem;
+    
+    /* Custom Medical Colors */
+    --medical-white: #FAFBFC;
+    --medical-blue: #003B5C;
+    --medical-cyan: #0B8CB3;
+    --healing-teal: #4ECDC4;
+    --warm-copper: #B87333;
+    --pulse-red: #FF4757;
+    --sterile-grey: #F4F4F4;
+    --text-primary: #1A1A1A;
+    --text-muted: #6B6B6B;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-shadow: 0 8px 32px rgba(0, 59, 92, 0.1);
+    
+    /* Animation */
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  
+  /* Medical Typography Scale */
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+    letter-spacing: -0.02em;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight;
+    letter-spacing: -0.01em;
+  }
+  
+  h3 {
+    @apply text-xl md:text-2xl font-semibold;
+  }
+  
+  p {
+    @apply text-base md:text-lg leading-relaxed;
+    line-height: 1.7;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Cards */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  
+  .glass-dark {
+    background: rgba(0, 59, 92, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Medical Button Styles */
+  .btn-medical {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-300;
+    background: linear-gradient(135deg, var(--medical-cyan), var(--healing-teal));
+    color: white;
+    box-shadow: 0 4px 15px rgba(11, 140, 179, 0.3);
+  }
+  
+  .btn-medical:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(11, 140, 179, 0.4);
+  }
+  
+  .btn-emergency {
+    @apply px-6 py-3 rounded-full font-semibold transition-all duration-300;
+    background: linear-gradient(135deg, var(--pulse-red), #ff6b7a);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+    animation: pulse-emergency 2s infinite;
+  }
+  
+  @keyframes pulse-emergency {
+    0%, 100% { box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3); }
+    50% { box-shadow: 0 4px 25px rgba(255, 71, 87, 0.6); }
+  }
+  
+  /* Section Styles */
+  .section-pinned {
+    @apply relative w-screen h-screen overflow-hidden;
+    will-change: transform, opacity;
+  }
+  
+  .section-flowing {
+    @apply relative w-full py-20 md:py-32;
+  }
+  
+  /* 3D Card Effect */
+  .card-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.5s var(--transition-smooth);
+  }
+  
+  .card-3d:hover {
+    transform: translateY(-10px) rotateX(5deg);
+  }
+  
+  /* Text Gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--medical-cyan), var(--healing-teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glow Effects */
+  .glow-cyan {
+    box-shadow: 0 0 30px rgba(11, 140, 179, 0.4);
+  }
+  
+  .glow-teal {
+    box-shadow: 0 0 30px rgba(78, 205, 196, 0.4);
+  }
+  
+  /* Medical Grid Pattern */
+  .medical-grid {
+    background-image: 
+      linear-gradient(rgba(11, 140, 179, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 140, 179, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  /* Noise Texture Overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.02;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--sterile-grey);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--medical-cyan);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--medical-blue);
+  }
+  
+  /* Accessibility */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* Focus Styles */
+  :focus-visible {
+    outline: 2px solid var(--medical-cyan);
+    outline-offset: 2px;
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Animation Utilities */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s var(--transition-smooth) forwards;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s var(--transition-smooth) forwards;
+  }
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s var(--transition-bounce) forwards;
+  }
+  
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  
+  /* Blur Utilities */
+  .blur-medical {
+    filter: blur(20px);
+  }
+  
+  /* Perspective Utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  /* Backface */
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
